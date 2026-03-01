@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Backend/">
+    <Project Path="src/Backend/FluentNanna.Api/FluentNanna.Api.csproj" />
+    <Project Path="src/Backend/FluentNanna.Business/FluentNanna.Business.csproj" />
+    <Project Path="src/Backend/FluentNanna.Infrastructure/FluentNanna.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Frontend/">
+    <Project Path="src/Frontend/FluentNanna.MultiPlatform/FluentNanna.MultiPlatform.csproj" />
+    <Project Path="src/Frontend/FluentNanna.Shared/FluentNanna.Shared.csproj" />
+    <Project Path="src/Frontend/FluentNanna.Web/FluentNanna.Web.csproj" />
+  </Folder>
+  <Folder Name="/src/Backend/FluentNanna.AudioProcessor.Api/">
+  </Folder>
+</Solution>

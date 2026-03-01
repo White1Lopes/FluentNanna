@@ -1,0 +1,13 @@
+.venv
+__pycache__
+*.pyc
+.git
+.env
+surreal_data/
+seaweed_data/
+
+.uv
+.gitignore
+
+*.db
+.surrealdb

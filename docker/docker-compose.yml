@@ -1,0 +1,33 @@
+services:
+  surrealdb:
+    image: surrealdb/surrealdb:latest
+    container_name: fluentnanna_db
+    ports:
+      - "8000:8000"
+    command: start --user root --pass root rocksdb:/data/mydatabase.db
+    volumes:
+      - ./infra_data/surreal_data:/data
+    restart: unless-stopped
+
+  seaweedfs:
+    image: chrislusf/seaweedfs
+    container_name: fluentnanna_seaweedfs
+    ports:
+      - "8333:8333"
+    command: "server -dir=/data -s3 -s3.config=/config/s3.json"
+    volumes:
+      - ./infra_data/seaweed_data:/data
+      - ./seaweed_s3.json:/config/s3.json
+    restart: unless-stopped
+
+  audio_processor_api:
+    build:
+      context: ./src/Backend/FluentNanna.AudioProcessor.Api
+      dockerfile: Dockerfile
+    container_name: fluentnanna_audio_processor_api
+    ports:
+      - "8080:8080"
+    environment:
+      - SURREAL_URL=ws://surrealdb:8000/rpc
+    depends_on:
+      - surrealdb
