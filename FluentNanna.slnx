@@ -12,4 +12,13 @@
   </Folder>
   <Folder Name="/src/Backend/FluentNanna.AudioProcessor.Api/">
   </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Backend/" />
+  <Folder Name="/tests/Backend/Shared/">
+    <Project Path="tests/Backend/Shared/FluentNanna.Tests.Shared/FluentNanna.Tests.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/Backend/UnitTests/">
+    <Project Path="tests/Backend/UnitTests/FluentNanna.Api.UnitTests/FluentNanna.Api.UnitTests.csproj" />
+    <Project Path="tests/Backend/UnitTests/FluentNanna.Business.UnitTests/FluentNanna.Business.UnitTests.csproj" />
+  </Folder>
 </Solution>
