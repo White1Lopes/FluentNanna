@@ -2,12 +2,12 @@ namespace FluentNanna.Business.Entities;
 
 public class Agent : BaseEntity
 {
-    public string Name { get; private set; } = string.Empty;
-    public string Description { get; private set; } = string.Empty;
-    public string Model { get; private set; } = string.Empty;
-    public string SystemPrompt { get; private set; } = string.Empty;
-    public decimal Temperature { get; private set; } = 0m;
-    public int MaxTokens { get; private set; } = 0;
+    public string Name { get; init; } = string.Empty;
+    public string Description { get; init; } = string.Empty;
+    public string Model { get; init; } = string.Empty;
+    public string SystemPrompt { get; init; } = string.Empty;
+    public decimal Temperature { get; init; } = 0m;
+    public int MaxTokens { get; init; } = 0;
 
     private Agent()
     {

@@ -1,12 +1,18 @@
-var builder = WebApplication.CreateBuilder(args);
+using System.Text.Json;
+using FluentNanna.Business.Entities;
+using FluentNanna.Business.Interfaces.Repositories;
+using FluentNanna.Infrastructure.Postgres.Repositories;
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
+
+
+builder.Services.AddScoped<IPersistenceRepository<Agent>, AgentRepository>();
+builder.Services.AddNpgsqlDataSource(builder.Configuration.GetConnectionString("DefaultConnection")
+                                     ?? throw new ArgumentNullException("Connection string not found."));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -14,28 +20,29 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
 
-app.MapGet("/weatherforecast", () =>
+app.MapPost("/agent", async (IPersistenceRepository<Agent> persistenceRepository,
+    CreateAgentRequest request) =>
 {
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    var agentResult = Agent.Create(request.Name, request.Description, request.Model, request.SystemPrompt,
+        request.Temperature, request.MaxTokens);
+
+    if (!agentResult.IsSuccess)
+        return Results.BadRequest(agentResult.Errors.FirstOrDefault());
+
+
+    var agent = await persistenceRepository.AddAsync(agentResult.Data);
+
+    return Results.Ok(agent);
+});
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
+
+public record struct CreateAgentRequest(
+    string Name,
+    string Description,
+    string Model,
+    string SystemPrompt,
+    decimal Temperature,
+    int MaxTokens);
